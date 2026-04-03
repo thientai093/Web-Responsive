@@ -2,35 +2,65 @@ body {
     font-family: Arial, Helvetica, sans-serif;
     margin: 0;
     padding: 20px;
-    text-align: center;
+    transition: background-color 0.3s ease;
 }
-.card {
-    width: 100%;
-    margin-bottom: 20px;
-    border: 1px solid #ccc;
-    padding: 10px;
-    box-sizing: border-box;
+.container {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 10px;
+}
+figure {
+    margin: 0;
+    padding: 15px;
+    border: 1px solid #ddd;
+    background-color: #f9f9f9;
 }
 img {
     width: 100%;
     height: auto;
+    display: block;
+}
+figcaption {
+    padding-top: 10px;
+    text-align: center;
 }
 @media screen and (min-width: 772px) {
-    .card {
-        width: 45vw;
-        display: inline-block;
-        vertical-align: top;
-        margin: 1%;
+    .container {
+        grid-template-columns: 1fr 1fr;
     }
-    img {
-        max-height: 30vh;
-        width: auto;
+    figure {
+        border-radius: 50%;
+        overflow: hidden;
+        aspect-ratio: 1 / 1;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
     }
+    figure: last-of-type {
+        grid-colum: span 2;
+        border-radius: 20px;
+        aspect-ratio: auto;
+    }   
 }
 @madia screen and (min-width: 998px) {
-    .card {
-        width: 38vw;
-        margin: 1%;
+    figure {
+       border-radius: 0;
+        aspect-ratio: auto;
     }
+    figure: last-of-type(3n) {
+        grid-colum: span 2;
+}
 }
 
+@media (prefers-color-scheme: dark) {
+    body {
+        background-color: #121212;
+        color: #ffffff;
+    }
+    figure {
+        background-color: #222222;
+        color: #fff9c4;
+        border-color: #000000;
+    }
+}
